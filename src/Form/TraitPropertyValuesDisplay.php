@@ -52,6 +52,12 @@ trait TraitPropertyValuesDisplay
                                 'record_append_icon_uri' => 'Append an icon for external uri, only in record', // @translate
                             ],
                         ],
+                        'uri' => [
+                            'label' => 'External uri', // @translate
+                            'options' => [
+                                'uri_icon_source' => 'Use the icon and the name of the source (favicon or config of the module)', // @translate
+                            ],
+                        ],
                     ],
                 ],
                 'attributes' => [

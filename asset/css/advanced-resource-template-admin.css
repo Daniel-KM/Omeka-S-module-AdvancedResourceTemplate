@@ -448,3 +448,15 @@
          width: 100%;
     }
 }
+
+@media all {
+    /* Icon of the source of an external uri instead of the generic icon. */
+    .property .value.uri .uri-value-link.uri-source:has(.uri-source-icon)::after {
+        content: none;
+    }
+
+    .uri-source-icon {
+        margin-left: .25em;
+        vertical-align: -.15em;
+    }
+}

@@ -2,6 +2,7 @@
 
 namespace AdvancedResourceTemplate\Listener;
 
+use AdvancedResourceTemplate\Stdlib\UriSources;
 use Psr\Container\ContainerInterface;
 use Laminas\EventManager\Event;
 use Omeka\Mvc\Status;
@@ -93,6 +94,11 @@ class ValueDisplayListener
         $property = $value->property()->term();
 
         if (!$this->isPropertyAllowed('representation', $property)) {
+            // The link to the external uri gets the icon of its source.
+            $uri = $value->uri();
+            if ($uri && $this->context['representation']['uriSources']) {
+                $event->setParam('html', $this->decorateUriLink('representation', (string) $event->getParam('html'), $uri));
+            }
             return;
         }
 
@@ -137,6 +143,8 @@ class ValueDisplayListener
                 $result['value_default'] = strip_tags($htmlClean);
             } elseif ($uri && $display['value_text_uri']) {
                 $result['value_default'] = strip_tags($htmlClean);
+            } elseif ($uri && !$display['icon_uri']) {
+                $result['value_default'] = $this->decorateUriLink('representation', $html, $uri);
             } else {
                 $result['value_default'] = $html;
             }
@@ -364,6 +372,8 @@ class ValueDisplayListener
             'concept' => $escape($translate('Show this concept')), // @translate
             'resource' => $escape($translate('Show this resource')), // @translate
             'uri' => $escape($translate('Open this external uri in a new tab')), // @translate
+            // Escaped as attribute with the name of the source.
+            'uri_source' => $translate('Open the external record (%s) in a new tab'), // @translate
         ];
 
         // Store context.
@@ -383,6 +393,9 @@ class ValueDisplayListener
                 ? ($advancedSearchConfigHelper ? $advancedSearchConfigHelper() : null)
                 : null,
             'isInternalQuerier' => false,
+            'uriSources' => $display['uri_icon_source'] && $this->services
+                ? $this->services->get(UriSources::class)
+                : null,
         ];
 
         // Check advanced search querier.
@@ -548,6 +561,20 @@ class ValueDisplayListener
     {
         $ctx = $this->context[$mode];
 
+        $source = $ctx['uriSources'] ? $ctx['uriSources']->get($uri) : null;
+        if ($source) {
+            $title = $ctx['escapeAttr'](sprintf($ctx['text']['uri_source'], $source['name']));
+            return sprintf(
+                '<a href="%1$s" class="uri-value-link uri-source uri-source-%2$s" target="_blank" rel="noopener" title="%3$s" aria-label="%3$s">%4$s</a>',
+                $ctx['escapeAttr']($uri),
+                $source['slug'],
+                $title,
+                $source['icon'] === ''
+                    ? '<span class="o-icon-external" aria-hidden="true"></span>'
+                    : $this->buildUriSourceImage($mode, $source)
+            );
+        }
+
         return $ctx['isAdmin']
             ? sprintf(
                 '<a href="%1$s" class="uri-value-link" target="_blank" rel="noopener" title="%2$s"></a>',
@@ -559,6 +586,42 @@ class ValueDisplayListener
                 $ctx['escapeAttr']($uri),
                 $ctx['text']['uri']
             );
+    }
+
+    /**
+     * Append the icon of the source to the links to the uri of a value html.
+     */
+    protected function decorateUriLink(string $mode, string $html, string $uri): string
+    {
+        $ctx = $this->context[$mode];
+        $source = $ctx['uriSources'] ? $ctx['uriSources']->get($uri) : null;
+        if (!$source || strpos($html, 'uri-value-link') === false) {
+            return $html;
+        }
+        $title = $ctx['escapeAttr'](sprintf($ctx['text']['uri_source'], $source['name']));
+        $image = $source['icon'] === '' ? '' : ' ' . $this->buildUriSourceImage($mode, $source);
+        return (string) preg_replace_callback(
+            '~<a ([^>]*class="uri-value-link)"([^>]*)>(.*?)</a>~s',
+            fn ($matches) => sprintf(
+                '<a %1$s uri-source uri-source-%2$s"%3$s%4$s>%5$s%6$s</a>',
+                $matches[1],
+                $source['slug'],
+                $matches[2],
+                strpos($matches[2], 'title=') === false ? ' title="' . $title . '"' : '',
+                $matches[3],
+                $image
+            ),
+            $html,
+            1
+        );
+    }
+
+    protected function buildUriSourceImage(string $mode, array $source): string
+    {
+        return sprintf(
+            '<img class="uri-source-icon" src="%s" alt="" width="16" height="16" loading="lazy">',
+            $this->context[$mode]['escapeAttr']($source['icon'])
+        );
     }
 
     /**
@@ -579,6 +642,7 @@ class ValueDisplayListener
             'append_icon_advanced_search',
             'append_icon_resource',
             'append_icon_uri',
+            'uri_icon_source',
         ];
     }
 
@@ -592,6 +656,7 @@ class ValueDisplayListener
             'record_append_icon_advanced_search',
             'record_append_icon_resource',
             'record_append_icon_uri',
+            'uri_icon_source',
         ];
     }
 

@@ -48,6 +48,7 @@ return [
         'factories' => [
             Listener\ResourceOnSave::class => Service\Listener\ResourceOnSaveFactory::class,
             Listener\ValueDisplayListener::class => Service\Listener\ValueDisplayListenerFactory::class,
+            Stdlib\UriSources::class => Service\Stdlib\UriSourcesFactory::class,
         ],
     ],
     'api_adapters' => [
