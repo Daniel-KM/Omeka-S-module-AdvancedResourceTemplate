@@ -503,9 +503,19 @@
 
             // Bypass max_input_vars: serialize the whole form into a single
             // `_post` JSON field, then disable every other named input so php
-            // only receives `_post` and `csrf`.
-            if (!errors.length) {
+            // only receives `_post` and `csrf`. The packed inputs are marked,
+            // so they are serialized again when the save is stopped by another
+            // script and submitted again.
+            if (!e.isDefaultPrevented()) {
                 const formEl = thisForm[0];
+                formEl.querySelectorAll('[data-packed-in-json]').forEach(function (el) {
+                    if (el.name === '_post') {
+                        el.remove();
+                    } else {
+                        el.disabled = false;
+                        el.removeAttribute('data-packed-in-json');
+                    }
+                });
                 // CKEditor copies its content into the textarea through its own
                 // submit handler, that may run after this one, so the textarea
                 // is serialized empty and the content is lost, in particular
@@ -602,7 +612,7 @@
                 const orderedPost = orderedLists(post);
 
                 formEl.querySelectorAll('[name]').forEach(function (el) {
-                    if (el.name === 'csrf' || el.name === '_post') {
+                    if (el.name === 'csrf' || el.disabled) {
                         return;
                     }
                     // Keep the file inputs enabled: uploads are sent as
@@ -613,11 +623,13 @@
                         return;
                     }
                     el.disabled = true;
+                    el.setAttribute('data-packed-in-json', '');
                 });
                 $(formEl).prepend($('<input>', {
                     type: 'hidden',
                     name: '_post',
                     value: JSON.stringify(orderedPost),
+                    'data-packed-in-json': '',
                 }));
             }
         });
