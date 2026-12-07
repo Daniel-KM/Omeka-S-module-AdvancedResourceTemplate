@@ -5,6 +5,7 @@ namespace AdvancedResourceTemplate\Job;
 use AdvancedResourceTemplate\Api\Representation\ResourceTemplateRepresentation;
 use AdvancedResourceTemplate\Listener\AutomaticValuesHandler;
 use AdvancedResourceTemplate\Stdlib\ArtTrait;
+use Common\Job\Exception\RuntimeException;
 use Doctrine\DBAL\Connection;
 use Laminas\ServiceManager\ServiceLocatorInterface;
 use Omeka\Api\Representation\AbstractResourceEntityRepresentation;
@@ -204,10 +205,9 @@ class ApplyTemplate extends AbstractJob
 
         $templateId = (int) $this->getArg('template_id');
         if (!$templateId) {
-            $this->logger->err(
+            throw new RuntimeException(
                 'No template id provided.' // @translate
             );
-            return;
         }
 
         $this->fix = (bool) $this->getArg('fix', false);
@@ -225,11 +225,10 @@ class ApplyTemplate extends AbstractJob
                 ->read('resource_templates', ['id' => $templateId])
                 ->getContent();
         } catch (\Throwable $e) {
-            $this->logger->err(
+            throw new RuntimeException(
                 'Template #{template_id} not found.', // @translate
                 ['template_id' => $templateId]
             );
-            return;
         }
 
         $this->initAutomaticValuesHandler($services);

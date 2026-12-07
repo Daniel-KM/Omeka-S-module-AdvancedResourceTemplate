@@ -20,7 +20,7 @@
         return [false, 0, '0', 'false', 'no', 'off'].includes(value);
     }
 
-    $(document).ready(function() {
+    $(function() {
 
         const baseUrl = window.location.pathname.replace(/\/admin\/.*/, '/');
 
@@ -603,7 +603,7 @@
             if (!dataType || typeof dataType !== 'string') {
                 // ":visible" cannot be used when loading page on a specific tab, for example "#item-media".
                 // dataType = valueObj ? valueObj['type'] : field.find('.add-value:visible:first').data('type');
-                dataType = valueObj ? valueObj['type'] : field.find('.add-values:not([style="display: none;"]):not([style="display:none;"]) .add-value:first').data('type');
+                dataType = valueObj ? valueObj['type'] : field.find('.add-values:not([style="display: none;"]):not([style="display:none;"]) .add-value').first().data('type');
             }
             const fieldForDataType = field.filter(function() { return $.inArray(dataType, $(this).data('data-types').split(',')) > -1; });
             field = fieldForDataType.length ? fieldForDataType.first() : field.first();
@@ -1351,7 +1351,7 @@
         // Add a new resource on modal window.
         $(document).on('click', '.modal form.resource-form #page-actions button[type=submit]', function(e) {
             // Warning: the submit may not occur when the modal is not focus.
-            $('form.resource-form').submit();
+            $('form.resource-form').trigger('submit');
             // TODO Manage error after submission (via ajax post?).
             // To avoid most issues for now, tab "Media" and "Thumbnail" are hidden.
             // Anyway, the user is working on the main resource.

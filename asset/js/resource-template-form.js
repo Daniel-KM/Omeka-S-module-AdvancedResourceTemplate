@@ -1,4 +1,4 @@
-$(document).ready(function() {
+$(function() {
 
 var propertyList = $('#properties');
 var titleProperty = $('#title-property-id');
@@ -22,7 +22,7 @@ new Sortable(propertyList[0], {
 });
 
 // Add property row via the property selector.
-$('#property-selector .selector-child').click(function(e) {
+$('#property-selector .selector-child').on('click', function(e) {
     e.preventDefault();
     var propertyId = $(this).closest('li').data('property-id');
     // Resource templates cannot be assigned duplicate properties.
@@ -52,7 +52,7 @@ propertyList.on('click', '.property-remove', function(e) {
     var prop = thisButton.closest('.property');
     prop.find(':input').prop('disabled', true);
     prop.addClass('delete');
-    prop.find('.property-restore').show().focus();
+    prop.find('.property-restore').show().trigger('focus');
     thisButton.hide();
 });
 
@@ -62,7 +62,7 @@ propertyList.on('click', '.property-restore', function(e) {
     var prop = thisButton.closest('.property');
     prop.find(':input').prop('disabled', false);
     prop.removeClass('delete');
-    prop.find('.property-remove').show().focus();
+    prop.find('.property-remove').show().trigger('focus');
     thisButton.hide();
 });
 

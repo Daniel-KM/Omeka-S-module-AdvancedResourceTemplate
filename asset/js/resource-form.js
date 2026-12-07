@@ -22,7 +22,7 @@
 
     // TODO Why some functions and events are outside of the jQuery wrapper?
 
-    $(document).ready( function() {
+    $( function() {
 
         // In some cases (other modules), this js is used without properties.
         if (!$('div#properties').length) {
@@ -250,7 +250,7 @@
             var languageWrapper = $(this).closest('.language-wrapper');
             languageWrapper.toggleClass('active');
             if (languageWrapper.hasClass('active')) {
-                languageWrapper.find('input.value-language').focus();
+                languageWrapper.find('input.value-language').trigger('focus');
             }
         });
 
@@ -284,7 +284,7 @@
             // Disable all form controls.
             value.find(':input').prop('disabled', true);
             value.addClass('delete');
-            value.find('a.restore-value').show().focus();
+            value.find('a.restore-value').show().trigger('focus');
             thisButton.hide();
         });
 
@@ -296,12 +296,12 @@
             // Enable all form controls.
             value.find('*').filter(':input').prop('disabled', false);
             value.removeClass('delete');
-            value.find('a.remove-value').show().focus();
+            value.find('a.remove-value').show().trigger('focus');
             thisButton.hide();
         });
 
         // Open or close item set
-        $('a.o-icon-lock, a.o-icon-unlock').click(function(e) {
+        $('a.o-icon-lock, a.o-icon-unlock').on('click', function(e) {
             e.preventDefault();
             var isOpenIcon = $(this);
             $(this).toggleClass('o-icon-lock').toggleClass('o-icon-unlock');
@@ -475,7 +475,7 @@
                     // be completed when the property is required.
                     var toRequire = thisValue.find('.to-require');
                     toRequire.each(function() {
-                        if ('' === $.trim($(this).val())) {
+                        if ('' === String($(this).val() || '').trim()) {
                             // Found an incomplete input.
                             valueIsCompleted = false;
                         }
@@ -907,7 +907,7 @@
         if (!dataType || typeof dataType !== 'string') {
             // ":visible" cannot be used when loading page on a specific tab, for example "#item-media".
             // dataType = valueObj ? valueObj['type'] : field.find('.add-value:visible:first').data('type');
-            dataType = valueObj ? valueObj['type'] : field.find('.add-values:not([style="display: none;"]):not([style="display:none;"]) .add-value:first').data('type');
+            dataType = valueObj ? valueObj['type'] : field.find('.add-values:not([style="display: none;"]):not([style="display:none;"]) .add-value').first().data('type');
         }
         var fieldForDataType = field.filter(function() { return $.inArray(dataType, $(this).data('data-types').split(',')) > -1; });
         field = fieldForDataType.length ? fieldForDataType.first() : field.first();
@@ -1283,7 +1283,7 @@
                     field.find('.inputs .values').append(
                         // ":visible" cannot be used when loading page on a specific tab, for example "#item-media".
                         // makeDefaultValue(field.data('property-term'), field.find('.add-value:visible:first').data('type'))
-                        makeDefaultValue(field.data('property-term'), field.find('.add-values:not([style="display: none;"]):not([style="display:none;"]) .add-value:first').data('type'))
+                        makeDefaultValue(field.data('property-term'), field.find('.add-values:not([style="display: none;"]):not([style="display:none;"]) .add-value').first().data('type'))
                     );
                 }
             });

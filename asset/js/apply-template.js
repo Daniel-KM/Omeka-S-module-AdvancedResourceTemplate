@@ -1,6 +1,6 @@
 (function($) {
 
-    $(document).ready(function() {
+    $(function() {
 
         var sidebar = $('#apply-template-sidebar');
         if (!sidebar.length) {
