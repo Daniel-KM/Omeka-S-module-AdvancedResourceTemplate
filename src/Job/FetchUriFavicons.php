@@ -80,17 +80,28 @@ class FetchUriFavicons extends AbstractJob
 
         $fetched = 0;
         $failed = [];
+        $total = count($domains);
+        $index = 0;
         foreach ($domains as $domain) {
             if ($this->shouldStop()) {
                 break;
             }
+            ++$index;
             $favicon = isset($iconUrls[$domain])
                 ? $this->download($iconUrls[$domain])
                 : $this->fetchFavicon($domain);
             if (!$favicon) {
                 $failed[] = $domain;
+                $this->logger->info(
+                    'Domain {index}/{total} {domain}: no favicon found.', // @translate
+                    ['index' => $index, 'total' => $total, 'domain' => $domain]
+                );
                 continue;
             }
+            $this->logger->info(
+                'Domain {index}/{total} {domain}: favicon found ({extension}).', // @translate
+                ['index' => $index, 'total' => $total, 'domain' => $domain, 'extension' => $favicon['extension']]
+            );
             $filename = $domain . '.' . $favicon['extension'];
             $tempPath = tempnam(sys_get_temp_dir(), 'favicon');
             file_put_contents($tempPath, $favicon['content']);
@@ -106,6 +117,12 @@ class FetchUriFavicons extends AbstractJob
 
         ksort($favicons);
         $settings->set('advancedresourcetemplate_uri_favicons', $favicons);
+
+        // The domains without favicon are listed in the config of the module.
+        $missing = array_merge($settings->get('advancedresourcetemplate_uri_favicons_missing') ?: [], $failed);
+        $missing = array_values(array_unique(array_diff($missing, array_keys($favicons))));
+        sort($missing);
+        $settings->set('advancedresourcetemplate_uri_favicons_missing', $missing);
 
         $this->logger->notice(
             '{count} favicons fetched.', // @translate

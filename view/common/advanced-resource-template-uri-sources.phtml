@@ -1,0 +1,34 @@
+<?php
+/**
+ * @var \Laminas\View\Renderer\PhpRenderer $this
+ * @var array $sources Sources by domain, with keys "domain", "name", "icon".
+ * @var string[] $missing Domains without favicon.
+ */
+
+$plugins = $this->getHelperPluginManager();
+$translate = $plugins->get('translate');
+$escape = $plugins->get('escapeHtml');
+$escapeAttr = $plugins->get('escapeHtmlAttr');
+?>
+<fieldset class="uri-sources-list">
+    <legend><?= $escape($translate('Sources of the uris')) ?></legend>
+    <?php if ($sources): ?>
+    <p><?= $escape(sprintf($translate('%d sources with a name or an icon:'), count($sources))) ?></p>
+    <ul>
+        <?php foreach ($sources as $source): ?>
+        <li>
+            <?php if ($source['icon'] !== ''): ?>
+            <img src="<?= $escapeAttr($source['icon']) ?>" alt="" width="16" height="16" loading="lazy">
+            <?php endif; ?>
+            <?= $escape($source['name']) ?><?= $source['name'] !== $source['domain'] ? ' (' . $escape($source['domain']) . ')' : '' ?>
+        </li>
+        <?php endforeach; ?>
+    </ul>
+    <?php else: ?>
+    <p><?= $escape($translate('No favicon fetched yet.')) ?></p>
+    <?php endif; ?>
+    <?php if ($missing): ?>
+    <p><?= $escape(sprintf($translate('%d domains without favicon, whose icon can be set above:'), count($missing))) ?></p>
+    <p><?= $escape(implode(', ', $missing)) ?></p>
+    <?php endif; ?>
+</fieldset>

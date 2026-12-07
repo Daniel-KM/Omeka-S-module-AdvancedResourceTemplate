@@ -215,6 +215,7 @@ return [
             'advancedresourcetemplate_properties_as_search_blacklist' => $defaultPropertyBlacklist,
             // Hidden settings.
             'advancedresourcetemplate_uri_favicons' => [],
+            'advancedresourcetemplate_uri_favicons_missing' => [],
             'advancedresourcetemplate_item_set_queries' => [],
             'advancedresourcetemplate_templates_by_resource' => [],
         ],

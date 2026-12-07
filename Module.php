@@ -32,6 +32,7 @@ use Laminas\EventManager\Event;
 use Laminas\EventManager\SharedEventManagerInterface;
 use Laminas\Mvc\Controller\AbstractController;
 use Laminas\Mvc\MvcEvent;
+use Laminas\View\Renderer\PhpRenderer;
 use Omeka\Api\Representation\AbstractResourceEntityRepresentation;
 use Omeka\Api\Representation\ValueRepresentation;
 use Omeka\Module\AbstractModule;
@@ -1341,6 +1342,16 @@ class Module extends AbstractModule
                 }
             }
         }
+    }
+
+    public function getConfigForm(PhpRenderer $renderer)
+    {
+        $services = $this->getServiceLocator();
+        return $this->getConfigFormAuto($renderer)
+            . $renderer->partial('common/advanced-resource-template-uri-sources', [
+                'sources' => $services->get(\AdvancedResourceTemplate\Stdlib\UriSources::class)->sources(),
+                'missing' => $services->get('Omeka\Settings')->get('advancedresourcetemplate_uri_favicons_missing') ?: [],
+            ]);
     }
 
     public function handleConfigForm(AbstractController $controller)
