@@ -1128,3 +1128,91 @@ if (version_compare((string) $oldVersion, '3.4.57', '<')) {
         $messenger->addWarning($message);
     }
 }
+
+if (version_compare((string) $oldVersion, '3.4.58', '<')) {
+    // Count the custom autofillers: the generic ones, the variants and the ones
+    // with a mapping of module Mapper.
+    $templateDatas = $connection->executeQuery(
+        'SELECT `resource_template_id`, `data` FROM `resource_template_data` WHERE `data` LIKE \'%"autofillers"%\''
+    )->fetchAllKeyValue();
+    $customAutofillers = 0;
+    $templateIds = [];
+    foreach ($templateDatas as $templateId => $templateData) {
+        $data = json_decode($templateData, true);
+        foreach ((array) ($data['autofillers'] ?? []) as $line) {
+            $line = trim((string) $line);
+            $service = strtok($line, ':# =');
+            if (strpos($line, '=') !== false
+                || strpos($line, '#') !== false
+                || !in_array($service, ['geonames', 'idref'], true)
+            ) {
+                ++$customAutofillers;
+                $templateIds[$templateId] = $templateId;
+            }
+        }
+    }
+    $mapperTable = (bool) $connection->executeQuery('SHOW TABLES LIKE "mapper"')->fetchOne();
+    $artMappers = $mapperTable
+        ? (int) $connection->fetchOne('SELECT COUNT(`id`) FROM `mapper` WHERE `label` LIKE "ART: %"')
+        : 0;
+    if ($customAutofillers || $artMappers) {
+        $message = new PsrMessage(
+            'Custom autofillers: {count} in {count_templates} resource templates ({template_ids}), and {count_mappers} mappings "ART: xxx" of module Mapper created in version 3.4.50.', // @translate
+            [
+                'count' => $customAutofillers,
+                'count_templates' => count($templateIds),
+                'template_ids' => implode(', ', $templateIds) ?: '-',
+                'count_mappers' => $artMappers,
+            ]
+        );
+        $messenger->addNotice($message);
+        $logger->notice($message->getMessage(), $message->getContext());
+    }
+
+    // The module Mapper 3.4.1 to 3.4.9 reused the first mapping registered with
+    // the same name, so the automatic values computed since version 3.4.50 may
+    // be missing. They are not added automatically, because a value may have
+    // been removed on purpose.
+    if ($oldVersion && version_compare((string) $oldVersion, '3.4.50', '>=')) {
+        $propertyTemplateIds = $connection->executeQuery(<<<'SQL'
+            SELECT `resource_template_id`
+            FROM `resource_template_property_data`
+            WHERE `data` REGEXP '"automatic_value": ?"[^"]*[{]'
+            GROUP BY `resource_template_id`
+            HAVING COUNT(*) >= 2
+            SQL)->fetchFirstColumn();
+        $templateTemplateIds = $connection->executeQuery(<<<'SQL'
+            SELECT `resource_template_id`
+            FROM `resource_template_data`
+            WHERE `data` REGEXP '"automatic_values": ?"[^"]'
+            SQL)->fetchFirstColumn();
+        $affectedTemplateIds = array_values(array_unique(array_map('intval', array_merge($propertyTemplateIds, $templateTemplateIds))));
+        sort($affectedTemplateIds);
+
+        if ($affectedTemplateIds) {
+            $message = $this->checkModuleActiveVersion('Mapper', '3.4.10')
+                ? new PsrMessage(
+                    'The automatic values of the resource templates {template_ids} may be missing for the resources modified since version 3.4.50, because of a bug of module Mapper before version 3.4.10. Check them, then use "Audit and fix resources" on the page of each template with the option "Recalculate automatic values".', // @translate
+                    ['template_ids' => implode(', ', $affectedTemplateIds)]
+                )
+                : new PsrMessage(
+                    'The automatic values of the resource templates {template_ids} may be missing for the resources modified since version 3.4.50, because of a bug of module Mapper before version 3.4.10. Upgrade it, check them, then use "Audit and fix resources" on the page of each template with the option "Recalculate automatic values".', // @translate
+                    ['template_ids' => implode(', ', $affectedTemplateIds)]
+                );
+            $messenger->addWarning($message);
+            $logger->warn($message->getMessage(), $message->getContext());
+        }
+
+        // A resource saved in the same process than a resource of another
+        // template may have received its automatic values, that cannot be
+        // removed automatically.
+        if (count($templateTemplateIds) > 1) {
+            $message = new PsrMessage(
+                'The resource templates {template_ids} have automatic values: the resources saved in a batch with resources of another template since version 3.4.50 may have received the automatic values of the other template. Check them and remove the wrong values manually.', // @translate
+                ['template_ids' => implode(', ', array_map('intval', $templateTemplateIds))]
+            );
+            $messenger->addWarning($message);
+            $logger->warn($message->getMessage(), $message->getContext());
+        }
+    }
+}
