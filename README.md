@@ -186,6 +186,15 @@ resources. If you do not see images, go to the [original repository]:
   linked resource or to the external uri can be added too. The properties can be
   selected via a whitelist and a blacklist.
 
+  The link to an external uri can display the icon and the name of its source
+  (option "Use the icon and the name of the source"). A background job, run from
+  the config of the module, fetches the favicon of each domain of the uri
+  values and stores it in the directory "files/favicons", so the visitors never
+  request the external sites. The name and the icon of a source can be set in
+  the config of the module, for example `sudoc.fr = Sudoc` or
+  `primo.exlibrisgroup.com = Primo | primo.png`, where the icon is a file of the
+  directory "files/favicons" or an url.
+
 - Define resource and media cards:
 
   Each template property can be flagged to appear in a compact card (resource or
@@ -644,6 +653,7 @@ TODO
 - [ ] Create a form element for the autofiller or simple mapping.
 - [ ] Move the autofiller into a new module?
 - [ ] Simplify all structures and processes for the feature "multiple times the same property with different data types and options" via only some js in form?
+- [ ] Add an option "recalculated" to automatic values, to replace the existing values of the property instead of appending only new values, for example to store a count with `{{ dcterms:relation|length }}` (see module Louvre, that stores the number of linked resources of a property). Recalculate too when a linked resource is deleted, and without updating the modification date.
 
 
 Warning
