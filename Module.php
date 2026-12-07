@@ -26,9 +26,11 @@ if (!defined('COMMON_PSR4_FALLBACK')) {
 }
 
 use AdvancedResourceTemplate\Stdlib\CountableAppendIterator;
+use Common\Stdlib\PsrMessage;
 use Common\TraitModule;
 use Laminas\EventManager\Event;
 use Laminas\EventManager\SharedEventManagerInterface;
+use Laminas\Mvc\Controller\AbstractController;
 use Laminas\Mvc\MvcEvent;
 use Omeka\Api\Representation\AbstractResourceEntityRepresentation;
 use Omeka\Api\Representation\ValueRepresentation;
@@ -1339,6 +1341,34 @@ class Module extends AbstractModule
                 }
             }
         }
+    }
+
+    public function handleConfigForm(AbstractController $controller)
+    {
+        if (!$this->handleConfigFormAuto($controller)) {
+            return false;
+        }
+
+        $fetch = $controller->params()->fromPost('advancedresourcetemplate_uri_favicons_fetch');
+        if (in_array($fetch, ['missing', 'all'], true)) {
+            $job = $this->getServiceLocator()->get('Omeka\Job\Dispatcher')->dispatch(
+                \AdvancedResourceTemplate\Job\FetchUriFavicons::class,
+                ['force' => $fetch === 'all']
+            );
+            $message = new PsrMessage(
+                'The favicons of the domains of the uris are being fetched in background ({link}job #{job_id}{link_end}).', // @translate
+                [
+                    'link' => sprintf('<a href="%s">', htmlspecialchars($controller->url()->fromRoute('admin/id', ['controller' => 'job', 'id' => $job->getId()]))),
+                    'job_id' => $job->getId(),
+                    'link_end' => '</a>',
+                ]
+            );
+            $message->setEscapeHtml(false);
+            $controller->messenger()->addSuccess($message);
+        }
+
+        $this->redirectToConfigFormOnApply($controller);
+        return true;
     }
 
     public function handleMainSettings(Event $event): void

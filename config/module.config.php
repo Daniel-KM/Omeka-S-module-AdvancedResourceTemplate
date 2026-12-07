@@ -79,6 +79,7 @@ return [
     ],
     'form_elements' => [
         'invokables' => [
+            Form\ConfigForm::class => Form\ConfigForm::class,
             Form\ResourceTemplatePropertyDataFieldset::class => Form\ResourceTemplatePropertyDataFieldset::class,
             Form\SettingsFieldset::class => Form\SettingsFieldset::class,
             Form\SiteSettingsFieldset::class => Form\SiteSettingsFieldset::class,
@@ -190,6 +191,9 @@ return [
             'geonames' => Autofiller\GeonamesAutofiller::class,
             'idref' => Autofiller\IdRefAutofiller::class,
         ],
+        'config' => [
+            'advancedresourcetemplate_uri_sources' => [],
+        ],
         'settings' => [
             'advancedresourcetemplate_resource_form_elements' => [
                 'metadata_collapse',
@@ -210,6 +214,7 @@ return [
             ],
             'advancedresourcetemplate_properties_as_search_blacklist' => $defaultPropertyBlacklist,
             // Hidden settings.
+            'advancedresourcetemplate_uri_favicons' => [],
             'advancedresourcetemplate_item_set_queries' => [],
             'advancedresourcetemplate_templates_by_resource' => [],
         ],
