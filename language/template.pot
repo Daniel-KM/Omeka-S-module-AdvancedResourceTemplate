@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,58 +17,58 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: data/scripts/upgrade.php:61 data/scripts/upgrade.php:99
-#: data/scripts/upgrade.php:860 data/scripts/upgrade.php:997
+#: data/scripts/upgrade.php:61 data/scripts/upgrade.php:93
+#: data/scripts/upgrade.php:854 data/scripts/upgrade.php:991
 msgid "Missing requirement. Unable to upgrade."
 msgstr ""
 
-#: data/scripts/upgrade.php:70 data/scripts/upgrade.php:92 Module.php:70
-#: Module.php:95
+#: data/scripts/upgrade.php:68 data/scripts/upgrade.php:86 Module.php:71
+#: Module.php:92
 msgid ""
 "Some features require the module {module} to be upgraded to version "
 "{version} or later."
 msgstr ""
 
-#: data/scripts/upgrade.php:81 Module.php:58 Module.php:80
+#: data/scripts/upgrade.php:77 Module.php:61 Module.php:79
 #, php-format
 msgid "The module %1$s should be upgraded to version %2$s or later."
 msgstr ""
 
-#: Module.php:104
+#: Module.php:101
 msgid ""
 "The module {link}Mapper{link_end} is recommended for autofiller features "
 "(IdRef, Geonames, etc.) and for automatic values."
 msgstr ""
 
-#: Module.php:1478
+#: Module.php:1513
 #, php-format
 msgid "Browse %1$d %2$s"
 msgstr ""
 
-#: Module.php:1485
+#: Module.php:1520
 #, php-format
 msgid "Add new %s"
 msgstr ""
 
-#: Module.php:1498
+#: Module.php:1533
 msgid "Apply template to resources"
 msgstr ""
 
-#: Module.php:1587
+#: Module.php:1622
 msgid "Resources for this template"
 msgstr ""
 
-#: Module.php:1589
+#: Module.php:1624
 #, php-format
 msgid "Items: %d"
 msgstr ""
 
-#: Module.php:1594
+#: Module.php:1629
 #, php-format
 msgid "Item sets: %d"
 msgstr ""
 
-#: Module.php:1600
+#: Module.php:1635
 #, php-format
 msgid "Media: %d"
 msgstr ""
@@ -77,36 +77,59 @@ msgstr ""
 msgid "[Result]"
 msgstr ""
 
-#: src/Listener/ValueDisplayListener.php:359
+#: src/Listener/ValueDisplayListener.php:367
 msgid "Search this value"
 msgstr ""
 
-#: src/Listener/ValueDisplayListener.php:360
+#: src/Listener/ValueDisplayListener.php:368
 msgid "Show this item"
 msgstr ""
 
-#: src/Listener/ValueDisplayListener.php:361
+#: src/Listener/ValueDisplayListener.php:369
 msgid "Show this media"
 msgstr ""
 
-#: src/Listener/ValueDisplayListener.php:362
+#: src/Listener/ValueDisplayListener.php:370
 msgid "Show this item set"
 msgstr ""
 
-#: src/Listener/ValueDisplayListener.php:363
+#: src/Listener/ValueDisplayListener.php:371
 msgid "Show this digital object"
 msgstr ""
 
-#: src/Listener/ValueDisplayListener.php:364
+#: src/Listener/ValueDisplayListener.php:372
 msgid "Show this concept"
 msgstr ""
 
-#: src/Listener/ValueDisplayListener.php:365
+#: src/Listener/ValueDisplayListener.php:373
 msgid "Show this resource"
 msgstr ""
 
-#: src/Listener/ValueDisplayListener.php:366
+#: src/Listener/ValueDisplayListener.php:374
 msgid "Open this external uri in a new tab"
+msgstr ""
+
+#: src/Listener/ValueDisplayListener.php:376
+#, php-format
+msgid "Open the external record (%s) in a new tab"
+msgstr ""
+
+#: view/common/advanced-resource-template-uri-sources.phtml:14
+msgid "Sources of the uris"
+msgstr ""
+
+#: view/common/advanced-resource-template-uri-sources.phtml:16
+#, php-format
+msgid "%d sources with a name or an icon:"
+msgstr ""
+
+#: view/common/advanced-resource-template-uri-sources.phtml:28
+msgid "No favicon fetched yet."
+msgstr ""
+
+#: view/common/advanced-resource-template-uri-sources.phtml:31
+#, php-format
+msgid "%d domains without favicon, whose icon can be set above:"
 msgstr ""
 
 #: view/common/apply-template-sidebar.phtml:49
@@ -244,226 +267,265 @@ msgstr ""
 msgid "Select resource templates above to compare their labels."
 msgstr ""
 
-#: data/scripts/upgrade.php:170
+#: data/scripts/upgrade.php:164
 msgid "New settings were added to the resource templates."
 msgstr ""
 
-#: data/scripts/upgrade.php:174
+#: data/scripts/upgrade.php:168
 msgid ""
 "Values are now validated against settings in all cases, included background "
 "or direct api process."
 msgstr ""
 
-#: data/scripts/upgrade.php:250
+#: data/scripts/upgrade.php:244
 msgid "New settings were added to the template."
 msgstr ""
 
-#: data/scripts/upgrade.php:254
+#: data/scripts/upgrade.php:248
 msgid ""
 "New settings were added to the {link}main settings{link_end} to simplify "
 "resource form."
 msgstr ""
 
-#: data/scripts/upgrade.php:263
+#: data/scripts/upgrade.php:257
 msgid "It’s now possible to group a long list of template properties."
 msgstr ""
 
-#: data/scripts/upgrade.php:307
+#: data/scripts/upgrade.php:301
 msgid "It’s now possible to set a control input for literal values."
 msgstr ""
 
-#: data/scripts/upgrade.php:311
+#: data/scripts/upgrade.php:305
 msgid ""
 "It’s now possible to set a custom vocab open, so the user can complete the "
 "authority list when filiing data for a resource."
 msgstr ""
 
-#: data/scripts/upgrade.php:318
+#: data/scripts/upgrade.php:312
 msgid ""
 "It’s now possible to set resource template for annotations on each property."
 msgstr ""
 
-#: data/scripts/upgrade.php:322
+#: data/scripts/upgrade.php:316
 msgid ""
 "The format for automatic value and autofilling has changed slightly and "
 "upgrade is not automatic. You should check them if you use this feature. See "
 "{link}readme{link_end} for more info."
 msgstr ""
 
-#: data/scripts/upgrade.php:334
+#: data/scripts/upgrade.php:328
 msgid ""
 "It’s now possible to order linked resources by another property than title "
 "(require Omeka S v4.1)."
 msgstr ""
 
-#: data/scripts/upgrade.php:454
+#: data/scripts/upgrade.php:448
 msgid ""
 "It’s now possible to limit templates available by resource, for example the "
 "template \"Incunable\" for items only and the template \"Folio\" for medias "
 "only."
 msgstr ""
 
-#: data/scripts/upgrade.php:459
+#: data/scripts/upgrade.php:453
 msgid ""
 "It’s now possible to specify templates by property for value annotations."
 msgstr ""
 
-#: data/scripts/upgrade.php:464
+#: data/scripts/upgrade.php:458
 msgid ""
 "All existing templates are made available by items only. Check your "
 "templates if you need."
 msgstr ""
 
-#: data/scripts/upgrade.php:469
+#: data/scripts/upgrade.php:463
 msgid ""
 "If you use specific templates, you may have to check this new parameter."
 msgstr ""
 
-#: data/scripts/upgrade.php:476
+#: data/scripts/upgrade.php:470
 msgid ""
 "It’s now possible to specify templates for annotations of module Annotate."
 msgstr ""
 
-#: data/scripts/upgrade.php:484
+#: data/scripts/upgrade.php:478
 msgid "A new main setting was added to hide private values in public sites."
 msgstr ""
 
-#: data/scripts/upgrade.php:649
+#: data/scripts/upgrade.php:643
 msgid ""
 "Value annotations can now have a resource class and an alternative label or "
 "comment."
 msgstr ""
 
-#: data/scripts/upgrade.php:655
+#: data/scripts/upgrade.php:649
 msgid ""
 "A job is added in tasks of the module {link}Easy Admin{link_end} to fill the "
 "annotation templates and classes when needed."
 msgstr ""
 
-#: data/scripts/upgrade.php:683
+#: data/scripts/upgrade.php:677
 msgid ""
 "The feature to display the property select with all alternative labels of "
 "templates was moved to a new module {link}Alternative Label "
 "Select{link_end}. You should install it if you need it."
 msgstr ""
 
-#: data/scripts/upgrade.php:699
+#: data/scripts/upgrade.php:693
 msgid ""
 "A new option allows to display property values as search links, or to add a "
 "search icon to values, compatible with module {link}Advanced "
 "search{link_end}."
 msgstr ""
 
-#: data/scripts/upgrade.php:720
+#: data/scripts/upgrade.php:714
 msgid ""
 "A new resource block was added to display selected metadata, for example for "
 "a short record."
 msgstr ""
 
-#: data/scripts/upgrade.php:727
+#: data/scripts/upgrade.php:721
 msgid "A new check can be done on the number of attached medias."
 msgstr ""
 
-#: data/scripts/upgrade.php:734
+#: data/scripts/upgrade.php:728
 msgid ""
 "The feature to create dynamic item sets was moved to a new module {link}"
 "Dynamic Item Sets{link_end}. You should install it if you need it."
 msgstr ""
 
-#: data/scripts/upgrade.php:760
+#: data/scripts/upgrade.php:754
 msgid ""
 "Currently, the feature is used by {count} item sets: {item_sets}. Upgrade is "
 "automatic."
 msgstr ""
 
-#: data/scripts/upgrade.php:770
+#: data/scripts/upgrade.php:764
 msgid "Currently, the feature is not used by any item set."
 msgstr ""
 
-#: data/scripts/upgrade.php:778
+#: data/scripts/upgrade.php:772
 msgid "It is now possible to set item sets via the template."
 msgstr ""
 
-#: data/scripts/upgrade.php:785
+#: data/scripts/upgrade.php:779
 msgid ""
 "It is now possible to display fake values in record, like \"Unknown author\"."
 msgstr ""
 
-#: data/scripts/upgrade.php:790
+#: data/scripts/upgrade.php:784
 msgid ""
 "It is now possible to store the date when the the resource is issued for the "
 "first time."
 msgstr ""
 
-#: data/scripts/upgrade.php:803
+#: data/scripts/upgrade.php:797
 msgid ""
 "A new site setting allows to hide private values in public interface even "
 "for admin users."
 msgstr ""
 
-#: data/scripts/upgrade.php:808
+#: data/scripts/upgrade.php:802
 msgid "A new template setting allows to set fallbacks properties for title."
 msgstr ""
 
-#: data/scripts/upgrade.php:852
+#: data/scripts/upgrade.php:846
 msgid ""
 "The autofiller feature has been moved to module {link}Mapper{link_end}. "
 "Please install and activate it before upgrading, then run the upgrade again."
 msgstr ""
 
-#: data/scripts/upgrade.php:865
+#: data/scripts/upgrade.php:859
 msgid ""
 "The autofiller feature has been moved to module {link}Mapper{link_end}. "
 "Default autofillers (IdRef, Geonames) are available there."
 msgstr ""
 
-#: data/scripts/upgrade.php:925
+#: data/scripts/upgrade.php:919
 msgid "Could not migrate autofiller \"{label}\": {error}"
 msgstr ""
 
-#: data/scripts/upgrade.php:933
+#: data/scripts/upgrade.php:927
 msgid ""
 "{count} custom autofillers have been migrated to module Mapper. Check them "
 "in {link}Mapper admin{link_end}."
 msgstr ""
 
-#: data/scripts/upgrade.php:944
+#: data/scripts/upgrade.php:938
 msgid ""
 "{count} templates use autofillers. You may need to update their "
 "configuration to reference Mapper mappings."
 msgstr ""
 
-#: data/scripts/upgrade.php:988
+#: data/scripts/upgrade.php:982
 msgid ""
 "The automatic values feature now requires module {link}Mapper{link_end}. The "
 "following templates use automatic values and need migration: {templates}. "
 "Please install and activate Mapper before upgrading."
 msgstr ""
 
-#: data/scripts/upgrade.php:1076
+#: data/scripts/upgrade.php:1070
 msgid ""
 "Automatic values format migrated to Mapper format for {count} templates: "
 "{templates}."
 msgstr ""
 
-#: data/scripts/upgrade.php:1089
+#: data/scripts/upgrade.php:1083
 msgid ""
 "For accessibility, the heading level of metadata groups in the resource view "
 "changed from h4 to h3. Check your theme if needed."
 msgstr ""
 
-#: data/scripts/upgrade.php:1106
+#: data/scripts/upgrade.php:1100
 msgid ""
 "The autofillers are available again in the resource templates. They require "
 "the module Mapper."
 msgstr ""
 
-#: data/scripts/upgrade.php:1131
+#: data/scripts/upgrade.php:1125
 msgid ""
 "Some resource templates use custom autofillers without mapping: append to "
 "them the reference of the mapping \"ART: xxx\" of module Mapper created in "
 "version 3.4.50, for example \"generic:json #xxx = mapping:5\": "
 "{template_ids}."
+msgstr ""
+
+#: data/scripts/upgrade.php:1160
+msgid ""
+"Custom autofillers: {count} in {count_templates} resource templates "
+"({template_ids}), and {count_mappers} mappings \"ART: xxx\" of module Mapper "
+"created in version 3.4.50."
+msgstr ""
+
+#: data/scripts/upgrade.php:1195
+msgid ""
+"The automatic values of the resource templates {template_ids} may be missing "
+"for the resources modified since version 3.4.50, because of a bug of module "
+"Mapper before version 3.4.10. Check them, then use \"Audit and fix "
+"resources\" on the page of each template with the option \"Recalculate "
+"automatic values\"."
+msgstr ""
+
+#: data/scripts/upgrade.php:1199
+msgid ""
+"The automatic values of the resource templates {template_ids} may be missing "
+"for the resources modified since version 3.4.50, because of a bug of module "
+"Mapper before version 3.4.10. Upgrade it, check them, then use \"Audit and "
+"fix resources\" on the page of each template with the option \"Recalculate "
+"automatic values\"."
+msgstr ""
+
+#: data/scripts/upgrade.php:1211
+msgid ""
+"The resource templates {template_ids} have automatic values: the resources "
+"saved in a batch with resources of another template since version 3.4.50 may "
+"have received the automatic values of the other template. Check them and "
+"remove the wrong values manually."
+msgstr ""
+
+#: Module.php:1370
+msgid ""
+"The favicons of the domains of the uris are being fetched in background "
+"({link}job #{job_id}{link_end})."
 msgstr ""
 
 #: view/omeka/admin/resource-template/form.phtml:174
@@ -571,7 +633,29 @@ msgstr ""
 msgid "Automatic values: unknown property term \"{term}\""
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:208
+#: src/Job/FetchUriFavicons.php:77
+msgid "Fetching the favicons of {count} domains."
+msgstr ""
+
+#: src/Job/FetchUriFavicons.php:96
+msgid "Domain {index}/{total} {domain}: no favicon found."
+msgstr ""
+
+#: src/Job/FetchUriFavicons.php:102
+msgid "Domain {index}/{total} {domain}: favicon found ({extension})."
+msgstr ""
+
+#: src/Job/FetchUriFavicons.php:128
+msgid "{count} favicons fetched."
+msgstr ""
+
+#: src/Job/FetchUriFavicons.php:133
+msgid ""
+"No favicon found for {count} domains: {domains}. Set their icon in the "
+"config of the module if needed."
+msgstr ""
+
+#: src/Job/ApplyTemplate.php:209
 msgid "No template id provided."
 msgstr ""
 
@@ -579,170 +663,170 @@ msgstr ""
 msgid "Template #{template_id} not found."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:245
+#: src/Job/ApplyTemplate.php:244
 msgid "Applying template \"{label}\" (mode: {mode})."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:276
+#: src/Job/ApplyTemplate.php:275
 msgid ""
 "Template \"{label}\" applied: {resources} resources checked, {issues} issues "
 "found, {fixed} fixed, {skipped} not fixable."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:277
+#: src/Job/ApplyTemplate.php:276
 msgid ""
 "Template \"{label}\" audited: {resources} resources checked, {issues} issues "
 "found."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:445
+#: src/Job/ApplyTemplate.php:444
 msgid "Resource #{resource_id}: an additional fix failed: {error}"
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:469
+#: src/Job/ApplyTemplate.php:468
 msgid "Resource #{resource_id}: an additional check failed: {error}"
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:520
+#: src/Job/ApplyTemplate.php:519
 msgid "Processing {count} {resource_type} with template."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:530
+#: src/Job/ApplyTemplate.php:529
 msgid "Job stopped by user."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:560
+#: src/Job/ApplyTemplate.php:559
 msgid "Resource #{resource_id} cannot be read: {error}"
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:630
+#: src/Job/ApplyTemplate.php:629
 msgid "Resource #{resource_id}: update failed: {error}"
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:671
+#: src/Job/ApplyTemplate.php:670
 msgid ""
 "Resource #{resource_id}: {term}: added default value for required property."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:681
+#: src/Job/ApplyTemplate.php:680
 msgid ""
 "Resource #{resource_id}: {term}: required but empty (fixable with default "
 "value)."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:690
+#: src/Job/ApplyTemplate.php:689
 msgid "Resource #{resource_id}: {term}: required but empty (no default value)."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:715
+#: src/Job/ApplyTemplate.php:714
 msgid "Resource #{resource_id}: {term}: added default value."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:725
+#: src/Job/ApplyTemplate.php:724
 msgid "Resource #{resource_id}: {term}: empty, has default value."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:768
+#: src/Job/ApplyTemplate.php:767
 msgid ""
 "Resource #{resource_id}: {term}: value truncated from {length} to {max} "
 "characters."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:779
+#: src/Job/ApplyTemplate.php:778
 msgid ""
 "Resource #{resource_id}: {term}: value exceeds max length ({length}/{max})."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:805
+#: src/Job/ApplyTemplate.php:804
 msgid ""
 "Resource #{resource_id}: {term}: value too short ({length}/{min}, not "
 "fixable)."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:827
+#: src/Job/ApplyTemplate.php:826
 msgid ""
 "Resource #{resource_id}: {term}: removed {count} excess values (max {max})."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:838
+#: src/Job/ApplyTemplate.php:837
 msgid "Resource #{resource_id}: {term}: {count} values exceed max of {max}."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:857
+#: src/Job/ApplyTemplate.php:856
 msgid ""
 "Resource #{resource_id}: {term}: {count} values below min of {min} (not "
 "fixable)."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:880
+#: src/Job/ApplyTemplate.php:879
 msgid ""
 "Resource #{resource_id}: {term}: value does not match pattern (not fixable)."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:904
+#: src/Job/ApplyTemplate.php:903
 msgid "Resource #{resource_id}: {term}: visibility changed to {visibility}."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:914
+#: src/Job/ApplyTemplate.php:913
 msgid ""
 "Resource #{resource_id}: {term}: value is {actual}, should be {expected}."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:1074
+#: src/Job/ApplyTemplate.php:1073
 msgid ""
 "Resource #{resource_id}: {term}: duplicate value found in resource "
 "#{duplicate_id} (not fixable)."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:1185
+#: src/Job/ApplyTemplate.php:1184
 msgid ""
 "Resource #{resource_id}: {term}: data type \"{type}\" is not allowed by the "
 "template (allowed: {allowed}). Use BulkEdit for manual conversion."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:1218
+#: src/Job/ApplyTemplate.php:1217
 msgid "Resource #{resource_id}: removed properties not in template: {terms}."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:1226
+#: src/Job/ApplyTemplate.php:1225
 msgid "Resource #{resource_id}: properties not in template: {terms}."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:1252
+#: src/Job/ApplyTemplate.php:1251
 msgid ""
 "Template \"{label}\": {count} properties not used by any resource: {terms}."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:1320
+#: src/Job/ApplyTemplate.php:1319
 msgid "Resource #{resource_id}: {term}: added automatic value \"{value}\"."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:1327
+#: src/Job/ApplyTemplate.php:1326
 msgid ""
 "Resource #{resource_id}: {term}: missing automatic value \"{value}\" "
 "(fixable)."
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:1341
+#: src/Job/ApplyTemplate.php:1340
 msgid ""
 "Ids of the {resource_type} with missing automatic values ({count}): "
 "{resource_ids}"
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:1351
+#: src/Job/ApplyTemplate.php:1350
 msgid "Ids of the updated {resource_type} ({count}): {resource_ids}"
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:1399
+#: src/Job/ApplyTemplate.php:1398
 msgid "Browse {resource_type} with extra property \"{term}\": {url}"
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:1418
+#: src/Job/ApplyTemplate.php:1417
 msgid "Browse {resource_type} missing required \"{term}\": {url}"
 msgstr ""
 
-#: src/Job/ApplyTemplate.php:1464 src/Job/ApplyTemplate.php:1493
-#: src/Job/ApplyTemplate.php:1516 src/Job/ApplyTemplate.php:1550
+#: src/Job/ApplyTemplate.php:1463 src/Job/ApplyTemplate.php:1492
+#: src/Job/ApplyTemplate.php:1515 src/Job/ApplyTemplate.php:1549
 msgid "Resource #{resource_id}: {term}: converted from \"{from}\" to \"{to}\"."
 msgstr ""
 
@@ -882,6 +966,47 @@ msgstr ""
 
 #: src/Form/SettingsFieldset.php:101
 msgid "Use property display settings in admin board"
+msgstr ""
+
+#: src/Form/ConfigForm.php:18
+msgid "Sources of external uris"
+msgstr ""
+
+#: src/Form/ConfigForm.php:19
+msgid ""
+"One domain by line, then \"=\", the name of the source and optionally \"|\" "
+"and its icon: a file of the directory \"files/favicons\" or an url, "
+"downloaded by the job below. The name and the icon replace the fetched "
+"favicon and the domain in the display of the uris, for example \"sudoc.fr = "
+"Sudoc\" or \"primo.exlibrisgroup.com = Primo | https://example.org/"
+"primo.png\"."
+msgstr ""
+
+#: src/Form/ConfigForm.php:22
+msgid "Domain"
+msgstr ""
+
+#: src/Form/ConfigForm.php:23
+msgid "Name | icon"
+msgstr ""
+
+#: src/Form/ConfigForm.php:38
+msgid "Fetch the favicons of the domains of the uris"
+msgstr ""
+
+#: src/Form/ConfigForm.php:39
+msgid ""
+"A background job fetches the favicon of each domain of the uri values, so it "
+"can be displayed instead of the generic icon (option of the display of "
+"property values). The domains with an icon set above are skipped."
+msgstr ""
+
+#: src/Form/ConfigForm.php:42
+msgid "Only the missing ones"
+msgstr ""
+
+#: src/Form/ConfigForm.php:43
+msgid "All, replacing the existing ones"
 msgstr ""
 
 #: src/Form/ResourceTemplateDataFieldset.php:41
@@ -1138,12 +1263,12 @@ msgid "Display the value in resource card"
 msgstr ""
 
 #: src/Form/ResourceTemplatePropertyDataFieldset.php:380
-#: config/module.config.php:183
+#: config/module.config.php:185
 msgid "Meta"
 msgstr ""
 
 #: src/Form/ResourceTemplatePropertyDataFieldset.php:381
-#: config/module.config.php:184
+#: config/module.config.php:186
 msgid "Footer"
 msgstr ""
 
@@ -1244,29 +1369,38 @@ msgstr ""
 msgid "Append an icon for external uri, only in record"
 msgstr ""
 
-#: src/Form/TraitPropertyValuesDisplay.php:66
+#: src/Form/TraitPropertyValuesDisplay.php:56
+msgid "External uri"
+msgstr ""
+
+#: src/Form/TraitPropertyValuesDisplay.php:58
+msgid ""
+"Use the icon and the name of the source (favicon or config of the module)"
+msgstr ""
+
+#: src/Form/TraitPropertyValuesDisplay.php:72
 msgid "Properties to display as search link (whitelist)"
 msgstr ""
 
-#: src/Form/TraitPropertyValuesDisplay.php:69
+#: src/Form/TraitPropertyValuesDisplay.php:75
 msgid "All properties"
 msgstr ""
 
-#: src/Form/TraitPropertyValuesDisplay.php:76
-#: src/Form/TraitPropertyValuesDisplay.php:91
-#: src/Form/TraitPropertyValuesDisplay.php:108
+#: src/Form/TraitPropertyValuesDisplay.php:82
+#: src/Form/TraitPropertyValuesDisplay.php:97
+#: src/Form/TraitPropertyValuesDisplay.php:114
 msgid "Select properties…"
 msgstr ""
 
-#: src/Form/TraitPropertyValuesDisplay.php:84
+#: src/Form/TraitPropertyValuesDisplay.php:90
 msgid "Properties not to display as search link (blacklist)"
 msgstr ""
 
-#: src/Form/TraitPropertyValuesDisplay.php:100
+#: src/Form/TraitPropertyValuesDisplay.php:106
 msgid "Properties to hide on public sites"
 msgstr ""
 
-#: src/Form/TraitPropertyValuesDisplay.php:101
+#: src/Form/TraitPropertyValuesDisplay.php:107
 msgid ""
 "These properties will be hidden on public pages. This setting is cumulative "
 "with per-template settings."
@@ -1470,15 +1604,15 @@ msgid ""
 "configured."
 msgstr ""
 
-#: config/module.config.php:174
+#: config/module.config.php:176
 msgid "New value"
 msgstr ""
 
-#: config/module.config.php:175
+#: config/module.config.php:177
 msgid "No results"
 msgstr ""
 
-#: config/module.config.php:180
+#: config/module.config.php:182
 msgid "Card"
 msgstr ""
 
