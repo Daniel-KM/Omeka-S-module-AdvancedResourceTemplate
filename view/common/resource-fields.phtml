@@ -34,7 +34,10 @@ $valuesJson = null;
 if (!empty($postedValues)) {
     $valuesJson = $postedValues;
 } elseif (isset($resource)) {
-    $valuesJson = $resource->values();
+    // Skip the values when the edit page of the core outputs them in a script.
+    static $coreOutputsValues;
+    $coreOutputsValues ??= strpos((string) @file_get_contents(OMEKA_PATH . '/application/view/omeka/admin/item/edit.phtml'), 'var valuesJson') !== false;
+    $valuesJson = $coreOutputsValues ? null : $resource->values();
 }
 ?>
 
